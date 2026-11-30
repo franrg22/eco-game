@@ -100,7 +100,7 @@ func is_good_ending() -> bool:
 
 
 static func format_months(months: int) -> String:
-	return "%da %02dm" % [months / 12, months % 12]
+	return "%da %02dm" % [floori(months / 12.0), months % 12]
 
 
 func save_game() -> void:

@@ -8,6 +8,7 @@ const SEG_LEN := 3.4
 var target: Node2D = null
 var _pts: Array[Vector2] = []
 var _t := 0.0
+var _needs_reset := true
 
 
 func setup(follow: Node2D, color: Color, line_width: float) -> void:
@@ -42,6 +43,10 @@ func _anchor() -> Vector2:
 func _process(delta: float) -> void:
 	if target == null or not is_instance_valid(target) or _pts.is_empty():
 		return
+	if _needs_reset:
+		# Primer frame: el nivel ya está colocado en su sitio definitivo.
+		_needs_reset = false
+		reset()
 	_t += delta
 	_pts[0] = _anchor()
 	var facing: float = target.get("facing")

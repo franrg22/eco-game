@@ -1,7 +1,7 @@
 extends StaticBody2D
 ## Puerta. El Level la abre cuando TODAS las fuentes (placas/palancas) de su canal están activas.
-## No se cierra si Vera o un Celador están debajo. Si se cierra sobre un eco, o un eco la atraviesa
-## cerrada (porque el mundo ya no es como cuando se grabó), el eco se rompe: PARADOJA.
+## No se cierra si Vera, un eco o un Celador están debajo. Si un eco intenta atravesarla cerrada
+## (porque el mundo ya no es como cuando se grabó), el eco se rompe: PARADOJA.
 
 const Palette := preload("res://core/palette.gd")
 const HALF := 16.0
@@ -30,7 +30,7 @@ func _ready() -> void:
 func set_open(value: bool) -> void:
 	if value == is_open:
 		return
-	if not value and _occupancy.has_overlapping_bodies():
+	if not value and (_occupancy.has_overlapping_bodies() or _occupancy.has_overlapping_areas()):
 		return
 	is_open = value
 	_shape.set_deferred("disabled", value)

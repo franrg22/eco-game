@@ -74,6 +74,9 @@ func _update_visual() -> void:
 func _draw() -> void:
 	# Sombra en el suelo y, si falta el sprite, un dibujo de respaldo.
 	draw_circle(Vector2(2, 3), RADIUS + 1.0, Color(0, 0, 0, 0.35))
+	# Halo y borde de luz para que Vera se distinga sobre suelos oscuros.
+	draw_circle(Vector2.ZERO, RADIUS + 5.0, Color(1.0, 0.55, 0.35, 0.12))
+	draw_arc(Vector2.ZERO, RADIUS + 2.0, 0.0, TAU, 32, Color(1.5, 0.75, 0.45, 0.7), 1.5, true)
 	if _sprite == null or _sprite.texture == null:
 		draw_circle(Vector2.ZERO, RADIUS, Color(0.1, 0.05, 0.07))
 		draw_arc(Vector2.ZERO, RADIUS, 0.0, TAU, 32, Palette.PLAYER, 2.0, true)
