@@ -24,6 +24,10 @@ window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep"
 
+[gui]
+
+theme/custom_font="res://assets/fonts/chakra-petch-latin-500-normal.woff2"
+
 [input]
 
 move_up={
@@ -71,6 +75,7 @@ restart_level={
 2d_physics/layer_1="world"
 2d_physics/layer_2="player"
 2d_physics/layer_3="echo"
+2d_physics/layer_4="enemy"
 
 [physics]
 

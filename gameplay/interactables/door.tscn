@@ -18,7 +18,7 @@ shape = SubResource("RectangleShape2D_door")
 
 [node name="Occupancy" type="Area2D" parent="."]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 14
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Occupancy"]
 shape = SubResource("RectangleShape2D_occupancy")

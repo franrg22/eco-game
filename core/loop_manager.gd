@@ -38,9 +38,9 @@ func start_loop() -> void:
 
 
 ## Lo llama el jugador en cada frame de físicas.
-func record(pos: Vector2, facing: float) -> void:
+func record(pos: Vector2, facing: float, action: int) -> void:
 	if running and current_recording != null:
-		current_recording.add(pos, facing)
+		current_recording.add(pos, facing, action)
 
 
 ## Cierra el bucle. Si no te han pillado, lo que hiciste se convierte en un eco.

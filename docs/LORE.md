@@ -2,79 +2,79 @@
 
 ## El mundo
 
-**Ciudad Meridiana**, unos años después del **Decreto de Transferencia**: el tiempo de vida se puede
-extraer, almacenar y vender. Los años de una persona se han convertido en la moneda más valiosa.
+**Meridiana**, años después del **Decreto de Transferencia**: el tiempo de vida se puede extraer,
+almacenar y vender. Los años de una persona son la moneda más valiosa de la ciudad.
 
-Los ricos viven ciento cincuenta años. Los pobres venden los suyos para pagar el alquiler,
-un tratamiento o una deuda. En Meridiana nadie muere de viejo: se muere de deudas.
+Los ricos viven ciento cincuenta años. Los pobres venden los suyos para pagar el alquiler, una deuda,
+una medicina. En Meridiana nadie muere de viejo: se muere de deudas.
 
-**CRONOS S.A.** controla el mercado. Su torre se hunde bajo tierra planta a planta. Cuanto más abajo,
-más antiguo es el tiempo almacenado. En el fondo está **el Núcleo**, donde se guardan millones de años
-robados con contratos legales.
+**CRONOS S.A.** controla el mercado. Su torre se hunde bajo tierra planta a planta, con una estética
+art déco y brutalista iluminada por el ámbar del tiempo almacenado. Cuanto más abajo, más antiguo es el
+tiempo. En el fondo está **el Núcleo**: más de cuatro millones de años robados con contratos legales.
 
 ## Personajes
 
-**Vera Ortega**: ex técnica de mantenimiento de CRONOS. Conoce los pasillos de servicio de la torre.
-Fría y metódica en apariencia, por dentro está rota de culpa.
+**Vera Ortega**: ex operaria de mantenimiento del turno de noche de CRONOS. Conoce los pasillos de servicio.
+Contenida, metódica, rota por dentro. Habla en primera persona y nunca dice directamente lo que siente.
 
-**Leo Ortega**: su hermano mayor. Vendió **37 años** de golpe y quedó *consumido*: un cuerpo sin
-tiempo, apagado en la Sala de Espera de CRONOS. Nunca le dijo a Vera para qué los vendió.
+**Leo Ortega**: su hermano mayor. Vendió **37 años**, todos los que tenía, y quedó *consumido*: respira,
+pero no despierta, ni envejece. Cláusula 12 de su contrato: no podía decirle a Vera para qué los vendió.
 
-**El Eco**: prototipo experimental de CRONOS, un reloj de muñeca que hace retroceder treinta segundos.
-Lo que CRONOS no cuenta es **de dónde saca ese tiempo**: cada bucle se paga con años de quien lo lleva.
-Y cada eco es un trozo de esa persona que se queda atrás.
+**Dra. Ilse Maren**: inventora del Eco. Solo aparece en su bitácora. Es la voz de la culpa de CRONOS.
 
-## La historia (estructura)
+**El Eco**: prototipo de CRONOS, un reloj de muñeca que hace retroceder treinta segundos y deja atrás una
+copia de quien lo lleva. No fabrica tiempo: **lo toma del depósito más cercano**.
+
+## Los enemigos
+
+- **Celadores**: empleados que vendieron su sueño a plazos, una hora cada noche, hasta no dormir nunca.
+  Tienen un reloj por cabeza. Persiguen anomalías: lo que se mueve sin permiso y **lo que se repite**.
+- **Péndulos**: centinelas de techo que detectan *tiempo vivo*. Los ecos son "residuos": invisibles para ellos,
+  pero bloquean su haz.
+- **El Lapso**: el tiempo de los ecos rotos se pudre, se junta y cobra hambre. Devora ecos.
+
+## Estructura de la historia
 
 | Planta | Lugar | Qué descubre Vera |
 |---|---|---|
-| -1 | Recepción | El registro de Leo: pidió "una tarde más" para despedirse de ella. Denegado. |
-| -2 | Archivo | Un técnico vio a "una mujer repitiendo sus pasos" hace años. Alguien ya hizo esto antes. |
-| -3 | Sala de Espera | Los consumidos. Leo está aquí. Su contrato revela **para quién** vendió sus años: para pagar el tratamiento de Vera cuando era niña. |
-| -4 | Contabilidad | Los informes del Eco: cada bucle cuesta años al portador. Los ecos no se borran: se quedan. |
-| -5 | El Núcleo | La verdad. |
+| -1 | Recepción | El registro de Leo: pidió "una tarde más" para despedirse de su hermana. Denegado. |
+| -2 | Pasillo de servicio | Un parte de mantenimiento con su nombre… fechado **hace once años**. |
+| -3 | Archivo | Alguien vio a "una mujer repitiendo sus pasos". La bitácora de Maren: los ecos no se borran. |
+| -4 | Vigilancia | Los Celadores persiguen lo que se repite. Sus ecos pueden ser cebo. |
+| -5 | Sala de Espera | Leo. Su contrato: vendió 37 años **para pagar el corazón de Vera a los 9 años**. *(cinemática)* |
+| -6 | Relojería | "Hay una mujer en el nivel -8 que lleva once años intentándolo." |
+| -7 | Contabilidad | **El giro mecánico**: cada bucle sale de la *Reserva Ortega*, de los años de Leo. |
+| -8 | El Núcleo | **El giro final**: la Vera original murió aquí hace once años. Nosotros somos su eco. |
 
-## El giro
+## La Reserva (historia y mecánica a la vez)
 
-En el Núcleo, Vera encuentra la última grabación de una mujer que entró en la torre hace once años con
-el Eco en la muñeca. Esa mujer es **ella**.
+Desde el primer minuto, el HUD muestra **RESERVA 37a 00m** sin explicar qué es. Cada bucle resta 3 meses.
+En la planta -7 el jugador descubre que esa reserva son **los años de Leo**: cada reintento que hizo
+se lo ha quitado a su hermano.
 
-La Vera original murió aquí, gastando bucle tras bucle intentando recuperar los años de Leo.
-**La Vera que hemos controlado es uno de sus ecos**, el único que llegó lo bastante lejos para empezar
-a recordar.
+## Los finales
 
-El mensaje de la Vera original, grabado en su último bucle:
+Al abrir el Núcleo desde dentro de un bucle que no se reinicia, Vera (el eco) libera todo el tiempo de la
+ciudad y se queda dentro para siempre. El final depende de la Reserva:
 
-> *"Leo no me dio sus años para que se los devolviera. Me los dio para que los viviera.
-> Y yo me los he gastado aquí abajo, repitiendo los mismos treinta segundos, intentando arreglar
-> algo que nunca estuvo roto."*
-
-## El final
-
-Vera puede liberar todo el tiempo del Núcleo y devolverlo a la ciudad. Pero el Núcleo solo se abre desde
-dentro de un bucle que **no se reinicie nunca**.
-
-Para hacerlo, Vera deja que el bucle termine sin cerrarlo y se queda dentro como un eco más, sosteniendo
-la puerta para siempre. Los demás ecos (todas sus versiones anteriores) por fin dejan de repetir sus
-pasos y se apagan, en paz.
-
-Última línea del juego:
-
-> *"Pasé tanto tiempo intentando ganar tiempo que olvidé que ya lo tenía."*
+- **"Amanecer"** (quedan 20 años o más): Leo despierta con una vida por delante.
+  *"Pasé tanto tiempo intentando ganar tiempo que olvidé que ya lo tenía."*
+- **"Una tarde"** (quedan menos de 20): a Leo le queda una sola tarde, la misma que CRONOS le negó para
+  despedirse. La pasan juntos en una colina, él con su último sol, ella transparente.
+  *"Fue suficiente. No debería haber hecho falta que fuera suficiente."*
 
 ## La lección
 
-Casi todos los juegos te enseñan que si fallas, **lo intentas otra vez hasta ganar**. Repetir es gratis.
+Casi todos los juegos te enseñan que, si fallas, **lo intentas otra vez hasta ganar**. Repetir es gratis.
 
-ECO dice lo contrario: **cada intento cuesta algo**. Vivir atrapado en el pasado intentando arreglarlo,
-repitiendo el mismo día y la misma culpa, también es una forma de perder la vida.
+ECO dice lo contrario: **cada intento cuesta algo, y casi nunca lo paga quien lo hace**. Vivir atrapado en
+el pasado, repitiendo la misma culpa e intentando que todo salga perfecto, también es una forma de gastar
+la vida, la tuya y la de quienes te quieren.
 
 El amor que alguien te da no es una deuda que haya que devolver. Se honra **viviendo**.
-El tiempo que te regalaron no se recupera. Solo se usa.
 
 ## Tono y reglas de escritura
 
-- Frases cortas. Nada de humor. La emoción va contenida, nunca gritada.
+- Frases cortas. Nada de humor. Emoción contenida.
 - Los documentos de CRONOS son fríos y burocráticos: el horror está en lo normal que suena.
-- Vera habla en primera persona y nunca dice directamente lo que siente.
 - Los ecos no hablan nunca.

@@ -5,12 +5,17 @@
 [ext_resource type="Script" path="res://ui/hud.gd" id="3_hud"]
 [ext_resource type="Script" path="res://ui/terminal_panel.gd" id="4_terminal"]
 [ext_resource type="Script" path="res://ui/story_card.gd" id="5_story"]
+[ext_resource type="Script" path="res://ui/pause_menu.gd" id="6_pause"]
+[ext_resource type="Script" path="res://ui/cutscene.gd" id="7_cutscene"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_game")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource("2_env")
+
+[node name="WorldModulate" type="CanvasModulate" parent="."]
+color = Color(0.46, 0.44, 0.52, 1)
 
 [node name="LevelHolder" type="Node2D" parent="."]
 
@@ -24,3 +29,11 @@ script = ExtResource("4_terminal")
 [node name="StoryCard" type="CanvasLayer" parent="."]
 layer = 10
 script = ExtResource("5_story")
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+layer = 15
+script = ExtResource("6_pause")
+
+[node name="Cutscene" type="CanvasLayer" parent="."]
+layer = 20
+script = ExtResource("7_cutscene")

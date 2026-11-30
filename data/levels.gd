@@ -1,39 +1,24 @@
 extends RefCounted
-## Datos de las plantas. Para crear un nivel nuevo, copia un bloque y dibuja el mapa.
-## Leyenda: # muro · . suelo · P inicio · X salida · T terminal · a-d placas · A-D puertas
-## Una puerta se abre cuando TODAS las placas de su letra están pulsadas.
-
-const DEMO_END := """Aquí termina la primera entrega.
-
-Más abajo esperan la Sala de Espera, los guardias de CRONOS y la verdad sobre el Eco.
-
-Gracias por jugar."""
+## Datos de las plantas (generado y luego editable a mano).
+## Leyenda del mapa: # muro · . suelo · P inicio · X salida · T terminal
+##   a-d placas · 1-4 palancas (canal a-d) · A-D puertas (se abren con TODAS las fuentes de su letra activas)
+## Enemigos (coordenadas en casillas [x, y]):
+##   celador: "path" (puntos de patrulla; con uno solo, vigila quieto mirando a "facing" grados), "wait"
+##   pendulo: "pos", "angle" (grados, 0 = derecha, 90 = abajo), "sweep" (grados), "speed", "range" (px)
+##   lapso:   "pos"
 
 const LEVELS := [
 	{
+		"number": "-1",
 		"title": "PLANTA -1 · RECEPCIÓN",
+		"theme": "lobby",
 		"loop_time": 30.0,
 		"max_echoes": 2,
 		"tip": "Pisa la placa rosa y pulsa ESPACIO. En el siguiente bucle, tu eco la pisará por ti.",
-		"intro": """En esta ciudad nadie muere de viejo. Se muere de deudas.
-
-CRONOS compra los años que te sobran y se los vende a quien puede pagarlos. A mi hermano Leo le quedaban cuarenta. Los vendió todos. Nunca me dijo para qué.
-
-He robado el Eco: un reloj que hace retroceder treinta segundos. Cada vez que el tiempo vuelve atrás, lo que fui se queda aquí, repitiendo mis pasos.
-
-No están vivos. Pero me ayudan.""",
-		"outro": """Mi eco se quedó encima de la placa hasta que se acabó el bucle. No dudó. No preguntó para qué.
-
-Los ecos no tienen miedo. Solo tienen lo que yo hice.""",
+		"intro": "En Meridiana nadie muere de viejo. Se muere de deudas.\n\nCRONOS compra los años que te sobran y se los vende a quien puede pagarlos. Mi hermano Leo vendió treinta y siete. Todos los que tenía. Nunca me dijo para qué.\n\nLlevo en la muñeca el Eco: un reloj robado que hace retroceder treinta segundos. Cada vez que el tiempo vuelve atrás, lo que fui se queda aquí, repitiendo mis pasos.\n\nNo sé de dónde saca el Eco esos treinta segundos. Prefiero no pensarlo.",
+		"outro": "Mi eco se quedó encima de la placa hasta que se acabó el bucle. No dudó. No preguntó para qué.\n\nLos ecos no tienen miedo. Solo tienen lo que yo hice.",
 		"terminals": [
-			"""REGISTRO DE TRANSFERENCIAS · Nº 44.912
-
-Cliente: L. ORTEGA
-Años transferidos: 37
-Estado: CONSUMIDO
-
-Nota del operador: preguntó si podía quedarse una tarde más para despedirse de su hermana.
-Denegado. Una tarde no cotiza.""",
+			"REGISTRO DE TRANSFERENCIAS · Nº 44.912\n\nCliente: L. ORTEGA\nAños transferidos: 37\nEstado: CONSUMIDO\n\nNota del operador: preguntó si podía quedarse una tarde más para despedirse de su hermana.\nDenegado. Una tarde no cotiza.",
 		],
 		"map": [
 			"############################",
@@ -50,26 +35,40 @@ Denegado. Una tarde no cotiza.""",
 		],
 	},
 	{
-		"title": "PLANTA -2 · ARCHIVO",
+		"number": "-2",
+		"title": "PLANTA -2 · PASILLO DE SERVICIO",
+		"theme": "lobby",
+		"loop_time": 30.0,
+		"max_echoes": 2,
+		"tip": "Dos placas, dos puertas. Cada eco puede sostener una.",
+		"intro": "Trabajé aquí. Turno de noche, mantenimiento. Conozco estos pasillos de memoria, aunque la memoria me falla en cosas raras: no recuerdo cuándo lo dejé. No recuerdo mi último día.\n\nLas puertas de servicio se abren por turnos. Una llave abre la siguiente.\n\nPara avanzar tengo que fiarme de lo que ya hice.",
+		"outro": "El parte tiene once años y lleva mi nombre.\n\nMe digo que es un error de fechas. Me lo digo dos veces, como si repetirlo lo hiciera verdad.",
+		"terminals": [
+			"PARTE DE MANTENIMIENTO · Nº 2.211\n\nOperaria: V. ORTEGA\nIncidencia: luz ámbar circulando por las tuberías del nivel -2. Ruido como de respiración.\n\nRespuesta de supervisión: no es asunto de mantenimiento. No vuelva a abrir los conductos.\n\nFecha del parte: hace once años.",
+		],
+		"map": [
+			"##############################",
+			"#........#.........#.........#",
+			"#...P....#....b....#.........#",
+			"#........#.........#.....X...#",
+			"#........A.........B.........#",
+			"#........#.........#.........#",
+			"#...a....#....T....#.........#",
+			"#........#.........#.........#",
+			"##############################",
+		],
+	},
+	{
+		"number": "-3",
+		"title": "PLANTA -3 · ARCHIVO",
+		"theme": "archive",
 		"loop_time": 30.0,
 		"max_echoes": 3,
 		"tip": "La puerta rosa necesita las DOS placas rosas a la vez. La amarilla está al otro lado.",
-		"intro": """Cuanto más bajo, más viejo es el tiempo que guardan. Aquí abajo huele a papel y a gente que esperó demasiado.
-
-Una puerta, dos llaves. No puedo estar en dos sitios a la vez.
-
-Pero puedo haber estado.""",
-		"outro": """Tres versiones de mí abrieron el camino para que la cuarta pudiera pasar. Ninguna llegó a ver la puerta abierta.
-
-Me pregunto cuántas veces he hecho esto antes.""",
+		"intro": "Cuanto más bajo, más viejo es el tiempo que guardan. Aquí abajo huele a papel y a gente que esperó demasiado.\n\nUna puerta, dos llaves. No puedo estar en dos sitios a la vez.\n\nPero puedo haber estado.",
+		"outro": "Tres versiones de mí abrieron el camino para que la cuarta pudiera pasar. Ninguna llegó a ver la puerta abierta.\n\nMe pregunto cuántas veces he hecho esto antes.",
 		"terminals": [
-			"""DIARIO · Técnico de mantenimiento, turno de noche
-
-Hoy he visto a una mujer cruzar el pasillo tres veces. La misma mujer, los mismos pasos, el mismo gesto al mirar el reloj.
-
-La tercera vez se giró hacia mí, como si supiera que era la tercera vez que la veía.
-
-He pedido el traslado. Aquí abajo el tiempo no pasa. Se acumula.""",
+			"DIARIO · Técnico de mantenimiento, turno de noche\n\nHoy he visto a una mujer cruzar el pasillo tres veces. La misma mujer, los mismos pasos, el mismo gesto al mirar el reloj.\n\nLa tercera vez se giró hacia mí, como si supiera que era la tercera vez que la veía.\n\nHe pedido el traslado. Aquí abajo el tiempo no pasa. Se acumula.",
 		],
 		"map": [
 			"################################",
@@ -84,6 +83,176 @@ He pedido el traslado. Aquí abajo el tiempo no pasa. Se acumula.""",
 			"#..a................#..........#",
 			"#......#..T.........#..........#",
 			"################################",
+		],
+	},
+	{
+		"number": "-4",
+		"title": "PLANTA -4 · VIGILANCIA",
+		"theme": "archive",
+		"loop_time": 30.0,
+		"max_echoes": 1,
+		"tip": "El cono ámbar es su mirada. Escóndete tras las estanterías. Si ves '?', sal de ahí.",
+		"intro": "A partir de aquí hay Celadores.\n\nDicen que fueron empleados como yo. Vendieron su sueño a plazos, una hora cada noche, hasta que dejaron de dormir del todo. Ahora no descansan, no hablan y no parpadean. Solo vigilan.\n\nSi me ven el tiempo suficiente, este bucle no habrá servido de nada.",
+		"outro": "Los Celadores miran lo que se mueve. Y lo que se repite.\n\nMis ecos se repiten.\n\nCreo que acabo de entender para qué sirven.",
+		"terminals": [
+			"MANUAL DEL CELADOR · Sección 1\n\nEl Celador no persigue ladrones. El Celador persigue anomalías.\n\nTodo lo que se mueve sin permiso es una anomalía. Todo lo que se repite es una anomalía.\n\nUn Celador no se cansa. Recuerde: usted firmó para que no se cansara.",
+			"BITÁCORA · DRA. ILSE MAREN · PROYECTO ECO\n\nEntrada 1. El prototipo funciona. Treinta segundos exactos.\n\nEl problema no es volver atrás. El problema es lo que se queda: cada bucle deja una copia del portador que repite lo que hizo. No sabemos cómo borrarlas.\n\nNo sé si debería llamarlas copias.",
+		],
+		"enemies": [
+			{"type": "celador", "path": [[8, 2], [25, 2], [25, 10], [8, 10]], "wait": 0.8, "facing": 0},
+		],
+		"map": [
+			"##################################",
+			"#######....................#######",
+			"#######....................#######",
+			"#.....#....................#######",
+			"#.a...#...####..####..###..#.....#",
+			"#.....#...####..####..###..#.....#",
+			"#..........................A...X.#",
+			"#..P.......................#.....#",
+			"#.....#...####..####..###..#..T..#",
+			"#.T...#...####..####..###..#######",
+			"#######....................#######",
+			"#######....................#######",
+			"##################################",
+		],
+	},
+	{
+		"number": "-5",
+		"title": "PLANTA -5 · SALA DE ESPERA",
+		"theme": "ward",
+		"loop_time": 35.0,
+		"max_echoes": 3,
+		"tip": "Cruza su mirada deprisa y escóndete lejos: en el siguiente bucle tu eco será el cebo.",
+		"intro": "La Sala de Espera. Aquí guardan a los consumidos: gente que vendió todo su tiempo y se quedó sin nada que gastar. Respiran. No despiertan.\n\nLeo está aquí. Lo sé antes de verlo.\n\nHay un Celador en el pasillo y no puedo pasar a su lado. Pero él no sabe distinguirme de lo que fui.",
+		"outro": "Le cogí la mano. Estaba caliente.\n\nTreinta y siete años. Mi corazón. Todo este tiempo he estado viva con su vida.\n\nY yo había venido a quitársela a CRONOS para devolvérsela, como si fuera una deuda.",
+		"cutscene_after": "sala",
+		"terminals": [
+			"CONTRATO DE TRANSFERENCIA · L. ORTEGA\n\nAños cedidos: 37 (totalidad)\nDestino de los fondos: tratamiento cardíaco completo de la menor VERA ORTEGA, 9 años.\n\nCláusula 12: el cedente no podrá informar a la beneficiaria.\n\nAl dorso, a mano: «Vera, no vengas a buscarlos. No te los di para que me los devolvieras.»",
+			"REGISTRO DE VISITAS · SALA DE ESPERA\n\nCama 114 · L. Ortega\nÚltima visita registrada: V. Ortega.\nHace once años.\n\nObservaciones: la visitante no salió por la puerta principal.",
+		],
+		"enemies": [
+			{"type": "celador", "path": [[24, 6]], "wait": 1.0, "facing": 180},
+		],
+		"map": [
+			"####################################",
+			"###..................###############",
+			"###..................###############",
+			"###..##############..###############",
+			"#......############..##########....#",
+			"#......############..##########....#",
+			"#................................X.#",
+			"#..P...............................#",
+			"#.T....############..##########....#",
+			"#......#.......####..##########....#",
+			"########.#.#.#.####..###############",
+			"########.............###############",
+			"########..T..........###############",
+			"####################################",
+		],
+	},
+	{
+		"number": "-6",
+		"title": "PLANTA -6 · RELOJERÍA",
+		"theme": "archive",
+		"loop_time": 30.0,
+		"max_echoes": 2,
+		"tip": "Los Péndulos no ven a los ecos. Usa la palanca con E: tu eco la usará en el mismo instante.",
+		"intro": "En la Relojería cuelgan los Péndulos. No miran: miden. Detectan el tiempo vivo, el que todavía se puede gastar.\n\nMis ecos no tienen. Para ellos no existen.\n\nPor primera vez, envidio a mis ecos.",
+		"outro": "Una mujer en el nivel -8 lleva once años intentándolo.\n\nNo quiero saber su nombre.\n\nYa lo sé.",
+		"terminals": [
+			"FICHA TÉCNICA · PÉNDULO MK-III\n\nDetecta tiempo vital en movimiento. Ignora residuos temporales (ver: ecos, consumidos, mobiliario).\n\nAdvertencia: los residuos bloquean el haz. No coloque residuos delante del Péndulo.",
+			"BITÁCORA · DRA. ILSE MAREN\n\nEntrada 9. Hay una mujer en el nivel -8 que lleva once años repitiendo los mismos treinta segundos.\n\nNo es una copia. Las copias se paran.\n\nElla sigue intentándolo.",
+		],
+		"enemies": [
+			{"type": "pendulo", "pos": [13, 1], "angle": 90, "sweep": 55, "speed": 0.9, "range": 300},
+			{"type": "pendulo", "pos": [20, 12], "angle": -90, "sweep": 55, "speed": 1.15, "range": 300},
+		],
+		"map": [
+			"##################################",
+			"#######....................#######",
+			"#######....................#######",
+			"#######............b.......#######",
+			"#.....#...##....##...##....#######",
+			"#.a...#...##....##...##....#...T.#",
+			"#.....#....................#.....#",
+			"#..P..A....................B...X.#",
+			"#.....#...##....##...##....#.....#",
+			"#.T...#...##....##...##....#.....#",
+			"#######.......2............#######",
+			"#######....................#######",
+			"#######....................#######",
+			"##################################",
+		],
+	},
+	{
+		"number": "-7",
+		"title": "PLANTA -7 · CONTABILIDAD",
+		"theme": "core",
+		"loop_time": 30.0,
+		"max_echoes": 2,
+		"tip": "El Lapso persigue al eco más cercano. Dale otro eco que perseguir.",
+		"intro": "Contabilidad. Aquí se suman las vidas de la ciudad en columnas.\n\nAlgo se arrastra entre los archivadores. Cuando un eco se rompe, su tiempo no desaparece: se pudre, se junta, cobra hambre.\n\nLo llaman el Lapso. Se come lo que fui.",
+		"outro": "Reserva Ortega. Consumo no autorizado en curso.\n\nEl Eco toma el tiempo del depósito más cercano. Y el depósito más cercano son los años de Leo.\n\nCada bucle que he gastado aquí abajo se lo he quitado a él.",
+		"terminals": [
+			"INCIDENCIA · CONTABILIDAD\n\nEl tiempo residual de los ecos rotos se condensa en una masa autónoma (denominación interna: LAPSO).\n\nSe alimenta de ecos. En su ausencia, de quien esté más cerca.\n\nSe recomienda no romper ecos. Se recomienda no tener ecos.",
+			"BALANCE ANUAL · CRONOS S.A.\n\nAños adquiridos: 4.211.880\nAños vendidos: 4.198.002\nCoste de adquisición para la empresa: 0\n\nPartida pendiente: RESERVA ORTEGA · consumo no autorizado en curso.\nOrigen: un dispositivo Eco en el nivel -8.",
+		],
+		"enemies": [
+			{"type": "lapso", "pos": [15, 7]},
+		],
+		"map": [
+			"######################################",
+			"#.....#..................#############",
+			"#.....#.a................#############",
+			"#.....#...##......##.....#############",
+			"#.....#...##......##.....##########.T#",
+			"#.....#...##......##.....##########..#",
+			"#........................##########..#",
+			"#..P.....................A........A.X#",
+			"#........................##########..#",
+			"#.....#...##......##.....##########..#",
+			"#.....#...##......##.....##########..#",
+			"#.....#...##......##.....#############",
+			"#.T...#..................#############",
+			"######################################",
+		],
+	},
+	{
+		"number": "-8",
+		"title": "PLANTA -8 · EL NÚCLEO",
+		"theme": "core",
+		"loop_time": 40.0,
+		"max_echoes": 3,
+		"tip": "Última planta. Todo lo que has aprendido, a la vez.",
+		"intro": "El Núcleo. Todo el tiempo robado de Meridiana, suspendido en el aire como miel encendida.\n\nY a su alrededor, quietas, cientos de figuras de luz azul. Todas con mi cara.\n\nSi abro el Núcleo, el tiempo vuelve a sus dueños. Si lo abro, se acaba el bucle.\n\nSe acaba todo.",
+		"outro": "Dejé que el bucle siguiera. No pulsé nada.\n\nPasaron los treinta segundos, y luego otros treinta, y el tiempo, por primera vez en once años, siguió adelante.",
+		"terminals": [
+			"INSTRUCCIONES DE APERTURA · NÚCLEO\n\nEl Núcleo solo puede abrirse desde dentro de un bucle que no se reinicie.\n\nQuien lo abra no podrá salir.",
+			"GRABACIÓN · ÚLTIMO BUCLE · V. ORTEGA\n\nSi estás leyendo esto, eres uno de mis ecos. Probablemente el que más lejos ha llegado.\n\nEntré aquí hace once años para recuperar los años de Leo. Gasté bucle tras bucle intentando hacerlo perfecto. Me quedé sin tiempo a mitad de un intento.\n\nLeo no me dio sus años para que se los devolviera. Me los dio para que los viviera.\n\nY yo me los gasté aquí abajo, repitiendo los mismos treinta segundos.",
+			"NÚCLEO · ESTADO\n\nTiempo almacenado: 4.198.002 años.\nPropietarios registrados: 61.344.\n\nLiberación: pendiente.",
+		],
+		"enemies": [
+			{"type": "celador", "path": [[10, 7], [27, 7]], "wait": 1.0, "facing": 0},
+			{"type": "pendulo", "pos": [18, 13], "angle": -90, "sweep": 60, "speed": 0.8, "range": 260},
+		],
+		"map": [
+			"######################################",
+			"################....T.################",
+			"################..X...################",
+			"################......################",
+			"################......################",
+			"##################C###################",
+			"########......................########",
+			"########......................########",
+			"########......................########",
+			"########....##..........##....#......#",
+			"#......#....##....##....##....#....c.#",
+			"#.a....#..........##..........#......#",
+			"#..P...A......................B......#",
+			"#......#..............b.......#......#",
+			"#....T.#......................#.....T#",
+			"######################################",
 		],
 	},
 ]
