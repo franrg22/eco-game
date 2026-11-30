@@ -15,7 +15,7 @@ var facing := 0.0
 var _walk_time := 0.0
 var _interact_queued := false
 var _sprite: Sprite2D
-var _scarf: Line2D
+var _scarf: ScarfScript
 
 
 func _ready() -> void:

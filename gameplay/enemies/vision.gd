@@ -39,7 +39,7 @@ static func cone_points(space: PhysicsDirectSpaceState2D, origin: Vector2, facin
 
 
 ## Dibuja un cono (puntos globales) sobre "canvas" con degradado desde el origen.
-static func draw_cone(canvas: CanvasItem, pts: PackedVector2Array, color: Color, strength: float) -> void:
+static func draw_cone(canvas: Node2D, pts: PackedVector2Array, color: Color, strength: float) -> void:
 	if pts.size() < 3:
 		return
 	var c0 := Color(color.r, color.g, color.b, strength)

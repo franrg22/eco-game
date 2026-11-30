@@ -41,8 +41,10 @@ func _physics_process(_delta: float) -> void:
 	if is_open or _open_amount > 0.5:
 		return
 	for area in _occupancy.get_overlapping_areas():
-		if area.has_method("shatter"):
-			area.shatter("door")
+		# Sin tipo: Area2D no tiene shatter() y el analizador lo daría por error.
+		var echo = area
+		if echo.has_method("shatter"):
+			echo.shatter("door")
 
 
 func _process(delta: float) -> void:

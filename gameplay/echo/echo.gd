@@ -25,7 +25,7 @@ var _break_time := 0.0
 var _shards: Array = []
 var _sprite: Sprite2D
 var _material: ShaderMaterial
-var _scarf: Line2D
+var _scarf: ScarfScript
 var _light: PointLight2D
 
 
@@ -84,6 +84,8 @@ func shatter(cause: String) -> void:
 	is_broken = true
 	remove_from_group("echo")
 	set_deferred("monitorable", false)
+	# Sin capa: los rayos del Péndulo (que sí chocan con áreas) dejan de verlo como obstáculo.
+	set_deferred("collision_layer", 0)
 	_scarf.visible = false
 	for i in 14:
 		var dir := Vector2.from_angle(randf() * TAU)

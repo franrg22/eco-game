@@ -958,25 +958,25 @@ def scarf_tail(m, neck, H, direction, seed, length=0.55, v=255, amp=0.05):
         x = neck[0] + direction * length * H * s
         y = neck[1] - 0.02 * H * s + amp * H * math.sin(s * 7 + ph) * s - 0.06 * H * s * s
         pts.append((x, y))
-        wd.append(0.075 * H * (1 - 0.6 * s))
+        wd.append(0.1 * H * (1 - 0.6 * s))
     m.ribbon(pts, wd, v)
     m.ellipse(neck[0], neck[1], 0.045 * H, 0.03 * H, v=v)
 
 
 def fig_sit_side(m, x, fy, H, flip=False, v=255):
+    """hunched seated figure in profile facing +u; returns scarf centreline."""
     t = T(x, fy, H, flip)
-    body = [(-0.10, 0.24), (-0.125, 0.33), (-0.12, 0.45), (-0.09, 0.55), (-0.04, 0.60), (0.03, 0.60),
-            (0.08, 0.55), (0.10, 0.47), (0.17, 0.38), (0.23, 0.355), (0.255, 0.33), (0.265, 0.29),
-            (0.25, 0.25), (0.245, 0.02), (0.295, 0.0), (0.19, 0.0), (0.195, 0.03), (0.2, 0.22),
-            (0.10, 0.215), (0.0, 0.215)]
+    body = [(-0.13, 0.25), (-0.14, 0.33), (-0.135, 0.45), (-0.11, 0.54), (-0.06, 0.59), (0.04, 0.585),
+            (0.07, 0.53), (0.10, 0.44), (0.2, 0.375), (0.27, 0.365), (0.29, 0.33), (0.275, 0.05),
+            (0.33, 0.0), (0.21, 0.0), (0.22, 0.05), (0.2, 0.27), (0.0, 0.24), (-0.1, 0.23)]
     m.poly(t(body), v)
-    m.poly(t(ellipse_pts(0.045, 0.655, 0.07, 0.078, math.radians(20), 40)), v)
-    m.poly(t([(-0.035, 0.66), (-0.035, 0.745), (0.03, 0.73)]), v)
-    # stool
-    m.poly(t([(-0.14, 0.235), (0.06, 0.235), (0.06, 0.205), (-0.14, 0.205)]), v)
-    m.ribbon(t([(-0.12, 0.21), (-0.15, 0.0)]), 0.018 * H, v)
-    m.ribbon(t([(0.04, 0.21), (0.07, 0.0)]), 0.018 * H, v)
-    return t([(0.07, 0.585)])[0]
+    m.poly(t(ellipse_pts(0.05, 0.635, 0.068, 0.08, math.radians(-25), 40)), v)
+    m.poly(t([(-0.03, 0.61), (-0.045, 0.715), (0.03, 0.705)]), v)
+    m.poly(t([(-0.075, 0.58), (-0.035, 0.7), (0.06, 0.69), (0.075, 0.56)]), v)
+    m.poly(t([(-0.16, 0.24), (0.05, 0.24), (0.05, 0.21), (-0.16, 0.21)]), v)
+    m.ribbon(t([(-0.14, 0.215), (-0.17, 0.0)]), 0.018 * H, v)
+    m.ribbon(t([(0.03, 0.215), (0.06, 0.0)]), 0.018 * H, v)
+    return t([(0.07, 0.595), (0.095, 0.53), (0.105, 0.47), (0.125, 0.41)])
 
 
 def fig_sit_back(m, x, seat_y, H, hood=False, cap=False, hunch=0.0, tilt=0.0, v=255):
@@ -1233,7 +1233,7 @@ def scene_ciudad():
     L2.over(blur(rim(vm, 3, 0), 1.2) * 1.5, C["amber2"], 0.8)
     L2.over(blur(rim(vm, 0, 3), 1.0), C["amber3"], 0.5)
     sc = M(W, H)
-    scarf_tail(sc, (neck[0] - 4, neck[1] + 6), 265, 1, 107, 0.5, amp=0.06)
+    scarf_tail(sc, (neck[0] - 4, neck[1] + 8), 265, 1, 107, 0.5, amp=0.04)
     sm = sc.arr()
     L2.glow(sm, C["scarf"], 6, 0.25)
     L2.over(sm, mix3(hx("#b33a20"), C["scarf"], np.clip((xx - 1200) / 160, 0, 1)))
@@ -1330,8 +1330,7 @@ def scene_leo():
     L1.over(blur(rim(pil, 2, 2), 1.5), hx("#7a8aac"), 0.6)
     head = M(W, H)
     head.ellipse(530, 556, 36, 27, rot=0.1)
-    head.poly([(540, 532), (551, 516), (558, 534)])
-    head.poly([(556, 540), (575, 548), (568, 566), (555, 566)])
+    head.poly([(546, 532), (553, 524), (560, 536)])
     head.ellipse(505, 556, 26, 25)
     head.poly([(570, 566), (612, 548), (612, 575), (570, 580)])
     hm = head.arr()
@@ -1355,7 +1354,7 @@ def scene_leo():
     L1.glow(dm, C["amber"], 8, 0.9)
     L1.over(dm, C["hot"])
     glowarm = np.exp(-rdist(W, H, 812, 575, 160, 110) ** 2)
-    L1.over(np.clip(am * glowarm * 1.4, 0, 1), C["amber2"], 0.55)
+    L1.over(np.clip(am * glowarm * 1.4, 0, 1), C["amber2"], 0.3)
     L1.over(np.clip(sm * glowarm, 0, 1), C["amber2"], 0.35)
     cath = M(W, H).rect(800, 566, 826, 582, r=3).arr()
     L1.over(cath, C["brass"])
@@ -1474,9 +1473,6 @@ def scene_eco():
     L2.over(blur(rim(sleeve, -3, 3), 1.5), hx("#4a5478"), 0.7)
     cuff = M(W, H).ribbon(tf([(-510, -180), (-485, -60), (-495, 60), (-512, 192)]), 18).arr()
     L2.over(cuff, hx("#262838"))
-    sc = M(W, H).ribbon(bezier((-60, 700), (120, 760), (160, 860), (380, 940), 40), np.linspace(60, 90, 41)).arr()
-    sc = blur(sc, 5)
-    L2.over(sc, mix3(hx("#4a140c"), C["scarf"], 0.55), 0.95)
     # strap
     strap = M(W, H).poly(tf([(-70, -160), (70, -160), (70, 160), (-70, 160)])).arr() * smooth(0, 0.5, am + blur(am, 6))
     L2.over(strap, hx("#1a120c"))
@@ -1640,9 +1636,8 @@ def scene_sala():
     L2.over(blur(rim(vm, -3, 1), 1.0) * 1.2, C["amber2"], 0.45)
     L2.over(blur(rim(vm, 2, 2), 1.0), hx("#4f6a5a"), 0.4)
     sc = M(W, H)
-    sc.ribbon(bezier((neck[0] + 4, neck[1] + 4), (neck[0] + 26, neck[1] + 40), (neck[0] + 22, neck[1] + 80),
-                     (neck[0] + 40, neck[1] + 110), 30), np.linspace(Hs * 0.045, Hs * 0.02, 31))
-    sc.ellipse(neck[0] + 2, neck[1] + 4, Hs * 0.05, Hs * 0.035)
+    sc.ribbon(bezier(*neck, 30), np.linspace(Hs * 0.04, Hs * 0.025, 31))
+    sc.ellipse(neck[0][0], neck[0][1], Hs * 0.032, Hs * 0.022)
     sm = sc.arr()
     L2.over(sm, mix3(hx("#a8301a"), C["scarf"], 0.6))
     L2.over(blur(rim(sm, -2, 1), 0.8), hx("#ffa070"), 0.6)
