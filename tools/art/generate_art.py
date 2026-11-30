@@ -569,7 +569,7 @@ def prop_lever_base():
     slot = M(W, W).rect(7.5, 14.3, 24.5, 17.7, r=1.6).arr()
     L.over(slot, hx("#030306"))
     L.over(rim(slot, -1, -1), hx("#000000"), 0.6)
-    L.over(rim(slot, 1, 1) * 0 + (slot - shift(slot, 0, -1)).clip(0, 1), hx("#55586a"), 0.5)
+    L.over((slot - shift(slot, 0, -1)).clip(0, 1), hx("#55586a"), 0.5)
     hub = M(W, W).ellipse(16, 16, 3.3).arr()
     L.over(hub, hx("#3a3020"))
     L.over(M(W, W).ellipse(16, 16, 2.0).arr(), hx("#0a0a0e"))
@@ -687,13 +687,6 @@ def over3(rgb, m, c, k=1.0):
     return rgb * (1 - m) + col(c) * m
 
 
-def wrap_line(m, pts, width):
-    """draw a polyline 9 times shifted so it wraps around tile edges."""
-    for dx in (-TN, 0, TN):
-        for dy in (-TN, 0, TN):
-            m.line([(x + dx, y + dy) for x, y in pts], width)
-
-
 def crack_path(rng, x0, y0, ang, length, steps=9):
     pts = [(x0, y0)]
     for _ in range(steps):
@@ -794,7 +787,7 @@ def tiles_archive():
     tile_save(r1, "tiles/floor_archive_1.png")
     # variant: dropped index card
     m = tmask()
-    m.poly(ellipse_pts(0, 0, 1, 1, 0, 4) and [(10, 12), (20, 9.5), (21.5, 16), (11.5, 18.5)])
+    m.poly([(10, 12), (20, 9.5), (21.5, 16), (11.5, 18.5)])
     card = tm_hi(m)
     r2 = over3(rgb, blur(card, 3), "#000000", 0.5)
     r2 = over3(r2, card, "#4a4438", 0.95)
@@ -891,15 +884,10 @@ def tiles_core():
     rgb = rgb + hx("#e08a1e")[None, None] * (g * 0.35)[..., None]
     rgb = over3(rgb, seam, "#c47a1c", 0.55)
     rgb = over3(rgb, ((np.minimum(lu, 16 - lu) < 0.12) | (np.minimum(lv, 16 - lv) < 0.12)).astype(np.float32), "#ffb347", 0.4)
-    for (x, y) in ((3.2, 3.2), (12.8, 3.2), (3.2, 12.8), (12.8, 12.8)):
-        for ox_ in (0, 16):
-            for oy_ in (0, 16):
-                pass
     bolts = tmask()
     for ox_ in (0, 16):
         for oy_ in (0, 16):
-            for (x, y) in ((1.0, 1.0),):
-                bolts.ellipse(ox_ + 8, oy_ + 1.2, 0.45)
+            bolts.ellipse(ox_ + 8, oy_ + 1.2, 0.45)
     rgb = over3(rgb, tm_hi(bolts), "#4a4c58", 0.7)
     tile_save(rgb, "tiles/floor_core_0.png")
     hot = np.exp(-((u - 24) ** 2 + (v - 8) ** 2) / 18.0)
@@ -1120,17 +1108,6 @@ def big_clock(L, cx, cy, r, hands=(10.1, 2.0), k=1.0, glow=True, dim=1.0):
     L.over(hm.arr(), hx("#1a0c06"), 0.95)
     rimm = M(W, H).ring(cx, cy, r * 1.04, r * 0.08).arr()
     L.over(rimm, ramp(np.clip((yy - cy + r) / (2 * r), 0, 1)[..., None][..., 0], [(0, "#f0d590"), (0.5, "#c9a45c"), (1, "#5a3a10")]) * dim)
-
-
-def rimlight(L, m, c, dx, dy, k=0.8, s=0.8):
-    r = rim(m, dx, dy)
-    if s:
-        r = blur(r, s)
-    L.over(np.clip(r * 1.6, 0, 1), c, k)
-
-
-def fill_sil(L, m, c, k=1.0):
-    L.over(m, c, k)
 
 
 # ==========================================================================
