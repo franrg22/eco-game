@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/game.gd" id="1_game"]
+[ext_resource type="Environment" path="res://core/glow_environment.tres" id="2_env"]
+[ext_resource type="Script" path="res://ui/hud.gd" id="3_hud"]
+[ext_resource type="Script" path="res://ui/terminal_panel.gd" id="4_terminal"]
+[ext_resource type="Script" path="res://ui/story_card.gd" id="5_story"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="LevelHolder" type="Node2D" parent="."]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")
+
+[node name="TerminalPanel" type="CanvasLayer" parent="."]
+layer = 8
+script = ExtResource("4_terminal")
+
+[node name="StoryCard" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("5_story")
